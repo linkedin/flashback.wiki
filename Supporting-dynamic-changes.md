@@ -1,5 +1,6 @@
-### Supporting dynamic changes
+## Supporting dynamic changes
 
+### Change scene
 In order to allow for flexibility in testing, Flashback lets you dynamically change scenes and match rules. Changing scenes dynamically allows testing the same requests with different responses (such as success, time_out, rate_limit, etc.). Scene changes only apply to scenarios where we have POSTed data to update the external resource. See the diagram below as an example.
 
 ![Use-case-need-dynamic-changes.jpg](https://github.com/linkedin/flashback/blob/readme/Use-case-need-dynamic-changes.jpg)
@@ -21,6 +22,8 @@ try (FlashbackRunner flashbackRunner = new FlashbackRunner.Builder().mode(sceneM
 //rootPath1/scene1, rootPath2/scene2 and rootPath3/scene3
 //In replay mode, the response will be coming from those multiple different files(3 files in our case).
 ```
+### Change match rules
+
 Being able to change the match rule dynamically allows us to test complicated scenarios. For example, we have a use case that requires us to test HTTP calls to both public and private resources of Twitter. For public resources, the HTTP requests are constant, so we can use the “MatchAll” rule.  However, for private resources, we need to sign requests with an OAuth consumer secret and an OAuth access token. These requests contain a lot of parameters that have unpredictable values, so the static “MatchAll” rule wouldn’t work.
 ```java
 SceneConfiguration sceneConfiguration = new SceneConfiguration(rootPath, sceneMode, sceneName);
