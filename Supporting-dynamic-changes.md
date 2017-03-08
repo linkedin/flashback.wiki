@@ -31,3 +31,4 @@ try (FlashbackRunner flashbackRunner = new FlashbackRunner.Builder().mode(sceneM
   flashbackRunner.setMatchRule(matchRule3);
 }
 ```
+![Use-case-need-dynamic-changes.jpg](https://github.com/linkedin/flashback/blob/readme/Use-case-need-dynamic-changes.jpg)
