@@ -1,7 +1,7 @@
 ### Change scene
 In order to allow for flexibility in testing, Flashback lets you dynamically change scenes and match rules. Changing scenes dynamically allows testing the same requests with different responses (such as success, time_out, rate_limit, etc.). Scene changes only apply to scenarios where we have POSTed data to update the external resource. See the diagram below as an example.
 
-![Use-case-need-dynamic-changes.jpg](images/Use-case-need-dynamic-changes.jpg)
+![Use-case-need-dynamic-changes.jpg](https://github.com/linkedin/flashback/blob/master/images/Use-case-need-dynamic-changes.jpg)
 
 ```java
 SceneConfiguration sceneConfiguration = new SceneConfiguration(rootPath1, sceneMode, sceneName1);
