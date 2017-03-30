@@ -8,6 +8,7 @@ I am using Resli to demonstrate how it works and also prove how easy to use Rest
 Using Flashback admin to manage a bunch of flashback instance allow test drivers run in parallel. (Note: Flashback itself could support multiple http request in parallel but each Flashback instance only support can use one Scene and one Match rule at one time.)
 
 ### High level Diagram
+![](https://github.com/linkedin/flashback/blob/master/images/non-java-high-level-diagram.png)
 
 Note: this diagram is only focus on design for flashback admin so the real target web service is hided from this diagram.
 **Test driver(NON-JAVA)** Contains a list of test cases that will be used to test Service
@@ -16,6 +17,8 @@ Note: this diagram is only focus on design for flashback admin so the real targe
 **Flashback proxy(JAVA)** Contains normal Flashback functionalities such as record, playback etc
 
 ### Service Interaction
+![](https://github.com/linkedin/flashback/blob/master/images/non-java-service-interaction.png)
+
 Take playback mode as example(so there is not external providers in this diagram
 1. Test driver send http request to Flashback admin to start Flashback proxy on the port 5001, with match rule 1 and scene 1 stored in the location it specified. If this requires Https interaction, it will also specify CA certificate related parameters.
 2. Flashback Admin accept request and process it and start Flashback proxy on the port 5001 and install match rule 1 and scene 1 for Flashback 1.
